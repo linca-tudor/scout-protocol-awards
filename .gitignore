@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+codes.csv
+generated-manifest.csv
+input/*.pdf
