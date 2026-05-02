@@ -1,278 +1,297 @@
 <!doctype html>
 <html lang="ro">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#01B686" />
-  <title>Scout Protocol Awards</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#01B686" />
+    <title>Scout Protocol Awards</title>
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0f1115;
-      --card: #181b22;
-      --card-border: #2a2f3a;
-      --text: #f5f5f5;
-      --muted: #a9afbc;
-      --accent: #01B686;
-      --accent-dark: #009970;
-      --accent-soft: rgba(1, 182, 134, 0.16);
-      --accent-border: rgba(1, 182, 134, 0.38);
-      --danger: #ff6b6b;
-      --success: #01B686;
-    }
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f1115;
+        --card: #181b22;
+        --card-border: #2a2f3a;
+        --text: #f5f5f5;
+        --muted: #a9afbc;
+        --accent: #01b686;
+        --accent-dark: #009970;
+        --accent-soft: rgba(1, 182, 134, 0.16);
+        --accent-border: rgba(1, 182, 134, 0.38);
+        --danger: #ff6b6b;
+        --success: #01b686;
+      }
 
-    * {
-      box-sizing: border-box;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at top, var(--accent-soft), transparent 32rem),
-        linear-gradient(135deg, #0f1115, #141820 48%, #0d0f13);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        background:
+          radial-gradient(circle at top, var(--accent-soft), transparent 32rem),
+          linear-gradient(135deg, #0f1115, #141820 48%, #0d0f13);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
 
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(24, 27, 34, 0.92);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 30px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(10px);
-    }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: rgba(24, 27, 34, 0.92);
+        border: 1px solid var(--card-border);
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+      }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        border-radius: 999px;
+        padding: 7px 12px;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
 
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 7vw, 38px);
-      line-height: 1.04;
-      letter-spacing: -0.04em;
-    }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(28px, 7vw, 38px);
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
 
-    p {
-      margin: 0 0 26px;
-      color: var(--muted);
-      line-height: 1.5;
-      font-size: 16px;
-    }
+      p {
+        margin: 0 0 26px;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 16px;
+      }
 
-    label {
-      display: block;
-      margin-bottom: 9px;
-      color: #dde1e8;
-      font-size: 14px;
-      font-weight: 650;
-    }
+      label {
+        display: block;
+        margin-bottom: 9px;
+        color: #dde1e8;
+        font-size: 14px;
+        font-weight: 650;
+      }
 
-    input {
-      width: 100%;
-      border: 1px solid #404756;
-      background: #0f1115;
-      color: #fff;
-      border-radius: 14px;
-      padding: 15px 16px;
-      font-size: 16px;
-      outline: none;
-      transition: border-color 150ms ease, box-shadow 150ms ease;
-    }
+      input {
+        width: 100%;
+        border: 1px solid #404756;
+        background: #0f1115;
+        color: #fff;
+        border-radius: 14px;
+        padding: 15px 16px;
+        font-size: 16px;
+        outline: none;
+        transition:
+          border-color 150ms ease,
+          box-shadow 150ms ease;
+      }
 
-    input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(1, 182, 134, 0.14);
-    }
+      input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px rgba(1, 182, 134, 0.14);
+      }
 
-    button {
-      width: 100%;
-      margin-top: 16px;
-      border: 0;
-      border-radius: 14px;
-      padding: 15px 16px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      background: linear-gradient(180deg, var(--accent), var(--accent-dark));
-      color: #06130f;
-      transition: transform 120ms ease, filter 120ms ease;
-    }
+      button {
+        width: 100%;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 14px;
+        padding: 15px 16px;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+        color: #06130f;
+        transition:
+          transform 120ms ease,
+          filter 120ms ease;
+      }
 
-    button:hover {
-      filter: brightness(1.05);
-    }
+      button:hover {
+        filter: brightness(1.05);
+      }
 
-    button:active {
-      transform: translateY(1px);
-    }
+      button:active {
+        transform: translateY(1px);
+      }
 
-    button:disabled {
-      cursor: not-allowed;
-      filter: grayscale(0.4) brightness(0.75);
-    }
+      button:disabled {
+        cursor: not-allowed;
+        filter: grayscale(0.4) brightness(0.75);
+      }
 
-    .message {
-      margin-top: 16px;
-      min-height: 24px;
-      color: var(--danger);
-      font-size: 14px;
-      line-height: 1.45;
-    }
+      .message {
+        margin-top: 16px;
+        min-height: 24px;
+        color: var(--danger);
+        font-size: 14px;
+        line-height: 1.45;
+      }
 
-    .message.success {
-      color: var(--success);
-    }
+      .message.success {
+        color: var(--success);
+      }
 
-    .message.muted {
-      color: var(--muted);
-    }
+      .message.muted {
+        color: var(--muted);
+      }
 
-    a {
-      color: inherit;
-      font-weight: 800;
-    }
+      a {
+        color: inherit;
+        font-weight: 800;
+      }
 
-    .footer {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--card-border);
-      color: #737b8b;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-  </style>
-</head>
+      .footer {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--card-border);
+        color: #737b8b;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
 
-<body>
-  <main class="card" aria-labelledby="page-title">
-    <div class="badge">Classified Access</div>
+  <body>
+    <main class="card" aria-labelledby="page-title">
+      <div class="badge">Classified Access</div>
 
-    <h1 id="page-title">Scout Protocol Awards</h1>
-    <p>Introdu codul secret primit pentru a debloca diploma de participant.</p>
+      <h1 id="page-title">Scout Protocol Awards</h1>
+      <p>
+        Introdu codul secret primit pentru a debloca diploma de participant.
+      </p>
 
-    <form id="form">
-      <label for="password">Cod secret</label>
-      <input id="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus required />
-      <button id="submit" type="submit">Accesează diploma</button>
-      <div id="message" class="message" role="status" aria-live="polite"></div>
-    </form>
+      <form id="form">
+        <label for="password">Cod secret</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          autofocus
+          required
+        />
+        <button id="submit" type="submit">Accesează diploma</button>
+        <div
+          id="message"
+          class="message"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </form>
 
-    <div class="footer">
-      Codurile sunt verificate local. Diploma se deschide doar dacă există un PDF asociat codului introdus.
-    </div>
-  </main>
+      <div class="footer">
+        Codurile sunt verificate local. Diploma se deschide doar dacă există un
+        PDF asociat codului introdus.
+      </div>
+    </main>
 
-  <script>
-    const form = document.getElementById("form");
-    const input = document.getElementById("password");
-    const submitButton = document.getElementById("submit");
-    const message = document.getElementById("message");
+    <script>
+      const form = document.getElementById('form');
+      const input = document.getElementById('password');
+      const submitButton = document.getElementById('submit');
+      const message = document.getElementById('message');
 
-    const DIPLOMA_FOLDER = "diplomas";
+      const DIPLOMA_FOLDER = 'diplomas';
 
-    function normalizePassword(value) {
-      return value.trim().toLowerCase();
-    }
+      function normalizePassword(value) {
+        return value.trim().toLowerCase();
+      }
 
-    async function sha256(text) {
-      const encoded = new TextEncoder().encode(text);
-      const buffer = await crypto.subtle.digest("SHA-256", encoded);
-      return [...new Uint8Array(buffer)]
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
-    }
+      async function sha256(text) {
+        const encoded = new TextEncoder().encode(text);
+        const buffer = await crypto.subtle.digest('SHA-256', encoded);
+        return [...new Uint8Array(buffer)]
+          .map((byte) => byte.toString(16).padStart(2, '0'))
+          .join('');
+      }
 
-    async function fileExists(url) {
-      try {
-        const headResponse = await fetch(url, {
-          method: "HEAD",
-          cache: "no-store"
-        });
+      async function fileExists(url) {
+        try {
+          const headResponse = await fetch(url, {
+            method: 'HEAD',
+            cache: 'no-store',
+          });
 
-        if (headResponse.ok) {
-          return true;
+          if (headResponse.ok) {
+            return true;
+          }
+
+          if (headResponse.status === 404) {
+            return false;
+          }
+        } catch {
+          // Some hosts/proxies may reject HEAD. Fallback below.
         }
 
-        if (headResponse.status === 404) {
+        try {
+          const getResponse = await fetch(url, {
+            method: 'GET',
+            headers: { Range: 'bytes=0-0' },
+            cache: 'no-store',
+          });
+
+          return getResponse.ok || getResponse.status === 206;
+        } catch {
           return false;
         }
-      } catch {
-        // Some hosts/proxies may reject HEAD. Fallback below.
       }
 
-      try {
-        const getResponse = await fetch(url, {
-          method: "GET",
-          headers: { Range: "bytes=0-0" },
-          cache: "no-store"
-        });
-
-        return getResponse.ok || getResponse.status === 206;
-      } catch {
-        return false;
-      }
-    }
-
-    function setMessage(text, type = "error") {
-      message.textContent = text;
-      message.className = `message ${type === "success" ? "success" : type === "muted" ? "muted" : ""}`;
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      const password = normalizePassword(input.value);
-
-      if (!password) {
-        setMessage("Cod lipsă.");
-        return;
+      function setMessage(text, type = 'error') {
+        message.textContent = text;
+        message.className = `message ${type === 'success' ? 'success' : type === 'muted' ? 'muted' : ''}`;
       }
 
-      submitButton.disabled = true;
-      setMessage("Verificare cod...", "muted");
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
 
-      const hash = await sha256(password);
-      const pdfUrl = `${DIPLOMA_FOLDER}/${hash}.pdf`;
-      const exists = await fileExists(pdfUrl);
+        const password = normalizePassword(input.value);
 
-      if (!exists) {
-        submitButton.disabled = false;
-        setMessage("Cod invalid.");
-        input.select();
-        return;
-      }
+        if (!password) {
+          setMessage('Cod lipsă.');
+          return;
+        }
 
-      setMessage("Cod valid. Diploma se deschide acum...", "success");
+        submitButton.disabled = true;
+        setMessage('Verificare cod...', 'muted');
 
-      const link = document.createElement("a");
-      link.href = pdfUrl;
-      link.download = "diploma-scout-protocol.pdf";
-      link.rel = "noopener";
-      link.click();
+        const hash = await sha256(password);
+        const pdfUrl = `${DIPLOMA_FOLDER}/${hash}.pdf`;
+        const exists = await fileExists(pdfUrl);
 
-      setTimeout(() => {
-        window.location.href = pdfUrl;
-      }, 700);
-    });
-  </script>
-</body>
+        if (!exists) {
+          submitButton.disabled = false;
+          setMessage('Cod invalid.');
+          input.select();
+          return;
+        }
+
+        setMessage('Cod valid. Diploma se deschide acum...', 'success');
+
+        setTimeout(() => {
+          window.location.href = pdfUrl;
+        }, 500);
+      });
+    </script>
+  </body>
 </html>
